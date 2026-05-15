@@ -1,0 +1,23 @@
+@SET_LAYOUT 'Layout/DefaultLayout';    
+
+<h2> {{ $viewData['survey']->getName() }} </h2>
+
+<table>
+    <tr>
+        <th>Bezeichnung</th>
+        <th>Stimmen</th>
+    </tr>
+    {{ foreach ($viewData['choices'] as $choice): }}
+        <tr>
+            <td>{{ $choice->getName() }}</td>
+            <td>
+                <meter value="{{ $choice->getCount() }}" min="0" max="{{ $viewData['voteCount'] }}"></meter>
+                ({{ $choice->getCount() }})
+            </td>
+        </tr>
+    {{ endforeach }}
+</table>
+
+<br>
+
+<a href="{{ \Framework\Http\Url::Content('~/Survey/Overview') }}" class="button"> Zurück zur Übersicht </a>
